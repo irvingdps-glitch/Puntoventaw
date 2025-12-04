@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 24.8.1.2 (Linux)"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="00:00:00"/>
+	<style type="text/css">
+		@page { size: 8.5in 11in; margin: 1in }
+		p { line-height: 115%; text-align: left; orphans: 0; widows: 0; margin-bottom: 0.1in; direction: ltr; background: transparent }
+	</style>
+</head>
+<body lang="en-US" link="#000080" vlink="#800000" dir="ltr"><p style="line-height: 100%; margin-bottom: 0in; border: none; padding: 0in; background: transparent">
+<font face="Courier">&lt;!DOCTYPE html&gt;<br/>
+&lt;html
+lang=&quot;es&quot;&gt;<br/>
+&lt;head&gt;<br/>
+    &lt;meta
+charset=&quot;UTF-8&quot;&gt;<br/>
+    &lt;meta name=&quot;viewport&quot;
+content=&quot;width=device-width, initial-scale=1.0&quot;&gt;<br/>
+  
+ &lt;title&gt;POS Venta Rápida&lt;/title&gt;<br/>
+    &lt;!-- Carga
+de Tailwind CSS para el diseño responsive --&gt;<br/>
+    &lt;script
+src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;<br/>
+ 
+  &lt;style&gt;<br/>
+        /* Estilos generales y utilidades */<br/>
+
+       body {<br/>
+            font-family: ui-sans-serif, system-ui,
+-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto,
+&quot;Helvetica Neue&quot;, Arial, &quot;Noto Sans&quot;,
+sans-serif;<br/>
+            background-color: #f3f4f6;<br/>
+       
+}<br/>
+        .main-container {<br/>
+            max-width: 640px;<br/>
+
+           margin: 0 auto;<br/>
+            min-height: 100vh;<br/>
+ 
+          display: flex;<br/>
+            flex-direction: column;<br/>
+
+           background-color: white;<br/>
+            box-shadow: 0 0
+10px rgba(0, 0, 0, 0.1);<br/>
+        }<br/>
+        .btn-lg {<br/>
+ 
+          padding: 1rem 1.5rem;<br/>
+            font-size:
+1.125rem;<br/>
+            line-height: 1.75rem;<br/>
+        }<br/>
+
+       .sticky-footer {<br/>
+            position: sticky;<br/>
+     
+      bottom: 0;<br/>
+            left: 0;<br/>
+            right:
+0;<br/>
+            z-index: 10;<br/>
+        }<br/>
+        /*
+Estilo del Modal */<br/>
+        .modal {<br/>
+            position:
+fixed;<br/>
+            inset: 0;<br/>
+            background-color:
+rgba(0, 0, 0, 0.6);<br/>
+            display: none; /* Controlado por
+JS */<br/>
+            align-items: center;<br/>
+           
+justify-content: center;<br/>
+            padding: 1rem;<br/>
+       
+    z-index: 50;<br/>
+        }<br/>
+   
+&lt;/style&gt;<br/>
+&lt;/head&gt;<br/>
+&lt;body&gt;<br/>
+<br/>
+&lt;div
+class=&quot;main-container&quot;&gt;<br/>
+    &lt;!-- Encabezado --&gt;<br/>
+
+   &lt;header class=&quot;p-4 bg-indigo-600 text-white shadow-lg
+sticky top-0 z-20 rounded-b-lg&quot;&gt;<br/>
+        &lt;h1
+class=&quot;text-2xl font-bold text-center&quot;&gt;Punto de Venta
+Rápida (Sin IVA)&lt;/h1&gt;<br/>
+    &lt;/header&gt;<br/>
+<br/>
+   
+&lt;!-- Contenido Principal: Carrito y Totales --&gt;<br/>
+    &lt;main
+class=&quot;flex-grow p-4&quot;&gt;<br/>
+        &lt;h2
+class=&quot;text-xl font-semibold mb-4 text-indigo-700&quot;&gt;Detalle
+de la Venta&lt;/h2&gt;<br/>
+        <br/>
+        &lt;!-- Botón para
+Agregar Artículo --&gt;<br/>
+        &lt;button class=&quot;w-full
+py-3 mb-4 bg-indigo-500 hover:bg-indigo-600 text-white font-bold
+rounded-xl transition-colors shadow-lg&quot;
+onclick=&quot;showAddItemModal()&quot;&gt;<br/>
+            + Agregar
+Artículo (Precio y Cantidad)<br/>
+        &lt;/button&gt;<br/>
+<br/>
+
+       &lt;!-- Contenedor de Items del Carrito --&gt;<br/>
+       
+&lt;div id=&quot;cart-items-container&quot; class=&quot;space-y-3
+mb-6 bg-white p-3 rounded-lg shadow-inner border border-gray-100
+min-h-[100px]&quot;&gt;<br/>
+            &lt;!-- Los items se
+inyectarán aquí por JS --&gt;<br/>
+            &lt;p
+id=&quot;empty-cart-message&quot; class=&quot;text-center
+text-gray-500 py-4&quot;&gt;Presione &quot;Agregar Artículo&quot;
+para comenzar.&lt;/p&gt;<br/>
+        &lt;/div&gt;<br/>
+<br/>
+       
+&lt;!-- Resumen de Totales --&gt;<br/>
+        &lt;div
+class=&quot;bg-gray-100 p-4 rounded-xl shadow-md&quot;&gt;<br/>
+     
+      &lt;div class=&quot;flex justify-between text-3xl font-bold
+pt-2 text-indigo-700&quot;&gt;<br/>
+                &lt;span&gt;TOTAL
+A PAGAR:&lt;/span&gt;<br/>
+                &lt;span
+id=&quot;total&quot;&gt;$0.00&lt;/span&gt;<br/>
+            &lt;/div&gt;<br/>
+
+       &lt;/div&gt;<br/>
+    &lt;/main&gt;<br/>
+<br/>
+    &lt;!-- Pie
+de Página Fijo (Botón de Pago) --&gt;<br/>
+    &lt;div
+id=&quot;checkout-footer&quot; class=&quot;sticky-footer bg-white p-4
+border-t border-gray-200 shadow-2xl&quot;&gt;<br/>
+        &lt;button
+id=&quot;checkout-button&quot; class=&quot;btn-lg w-full bg-green-500
+hover:bg-green-600 text-white font-bold rounded-xl transition-colors
+disabled:opacity-50&quot; onclick=&quot;showPaymentModal()&quot;
+disabled&gt;<br/>
+            Finalizar Venta y Cobrar<br/>
+       
+&lt;/button&gt;<br/>
+    &lt;/div&gt;<br/>
+&lt;/div&gt;<br/>
+<br/>
+<br/>
+&lt;!--
+#######################################################################
+--&gt;<br/>
+&lt;!-- MODALES --&gt;<br/>
+&lt;!--
+#######################################################################
+--&gt;<br/>
+<br/>
+&lt;!-- 1. Modal para Agregar Artículo (Precio y
+Cantidad) --&gt;<br/>
+&lt;div id=&quot;add-item-modal&quot;
+class=&quot;modal&quot;&gt;<br/>
+    &lt;div class=&quot;bg-white p-6
+rounded-xl shadow-2xl w-full max-w-sm&quot;&gt;<br/>
+        &lt;h3
+class=&quot;text-xl font-bold mb-4 text-indigo-600&quot;&gt;Añadir
+Nuevo Artículo&lt;/h3&gt;<br/>
+<br/>
+        &lt;div class=&quot;mb-4&quot;&gt;<br/>
+
+           &lt;label for=&quot;item-price&quot; class=&quot;block
+text-sm font-medium text-gray-700 mb-2&quot;&gt;Precio Unitario
+($)&lt;/label&gt;<br/>
+            &lt;!-- inputmode=&quot;decimal&quot;
+para permitir punto/coma en el teclado numérico --&gt;<br/>
+        
+   &lt;!-- Se agregó el listener onkeydown para saltar al siguiente
+campo al presionar Enter --&gt;<br/>
+            &lt;input
+type=&quot;number&quot; id=&quot;item-price&quot; inputmode=&quot;decimal&quot;
+placeholder=&quot;50.00&quot; class=&quot;w-full p-3 text-2xl border
+border-gray-300 rounded-lg focus:ring-indigo-500
+focus:border-indigo-500&quot; step=&quot;0.01&quot;
+onkeydown=&quot;handleItemInputKey(event, 'price')&quot;&gt;<br/>
+   
+    &lt;/div&gt;<br/>
+<br/>
+        &lt;div class=&quot;mb-6&quot;&gt;<br/>
+
+           &lt;label for=&quot;item-quantity&quot; class=&quot;block
+text-sm font-medium text-gray-700 mb-2&quot;&gt;Cantidad de
+Artículos&lt;/label&gt;<br/>
+            &lt;!-- inputmode=&quot;numeric&quot;
+para teclado numérico simple (solo enteros) --&gt;<br/>
+           
+&lt;!-- Se inicializa en vacío para que el usuario teclee
+directamente, y se agregó el listener para agregar artículo al
+presionar Enter --&gt;<br/>
+            &lt;input type=&quot;number&quot;
+id=&quot;item-quantity&quot; inputmode=&quot;numeric&quot;
+placeholder=&quot;1&quot; class=&quot;w-full p-3 text-2xl border
+border-gray-300 rounded-lg focus:ring-indigo-500
+focus:border-indigo-500&quot; value=&quot;&quot; min=&quot;1&quot;
+onkeydown=&quot;handleItemInputKey(event, 'quantity')&quot;&gt;<br/>
+
+       &lt;/div&gt;<br/>
+        <br/>
+        &lt;p
+id=&quot;add-item-error&quot; class=&quot;text-sm text-red-600 mb-4
+hidden&quot;&gt;Por favor, ingrese un precio y una cantidad
+válidos.&lt;/p&gt;<br/>
+<br/>
+        &lt;div class=&quot;flex
+justify-end space-x-3&quot;&gt;<br/>
+            &lt;button
+class=&quot;px-4 py-2 bg-gray-200 text-gray-800 font-semibold
+rounded-lg hover:bg-gray-300&quot;
+onclick=&quot;hideAddItemModal()&quot;&gt;Cancelar&lt;/button&gt;<br/>
+
+           &lt;button class=&quot;px-4 py-2 bg-indigo-500
+hover:bg-indigo-600 text-white font-bold rounded-lg
+transition-colors&quot; onclick=&quot;addItemFromModal()&quot;&gt;Agregar
+a la Venta&lt;/button&gt;<br/>
+        &lt;/div&gt;<br/>
+   
+&lt;/div&gt;<br/>
+&lt;/div&gt;<br/>
+<br/>
+<br/>
+&lt;!-- 2. Modal para
+Recibir Pago y Calcular Cambio --&gt;<br/>
+&lt;div id=&quot;payment-modal&quot;
+class=&quot;modal&quot;&gt;<br/>
+    &lt;div class=&quot;bg-white p-6
+rounded-xl shadow-2xl w-full max-w-sm&quot;&gt;<br/>
+        &lt;h3
+class=&quot;text-xl font-bold mb-4 text-green-600&quot;&gt;Proceso de
+Cobro&lt;/h3&gt;<br/>
+<br/>
+        &lt;div class=&quot;mb-4&quot;&gt;<br/>
+
+           &lt;p class=&quot;text-lg font-semibold
+text-gray-700&quot;&gt;Total a pagar:&lt;/p&gt;<br/>
+            &lt;p
+class=&quot;text-4xl font-extrabold text-indigo-700 mb-4&quot;
+id=&quot;modal-total&quot;&gt;$0.00&lt;/p&gt;<br/>
+        &lt;/div&gt;<br/>
+<br/>
+
+       &lt;div class=&quot;mb-6&quot;&gt;<br/>
+            &lt;label
+for=&quot;paid-amount&quot; class=&quot;block text-sm font-medium
+text-gray-700 mb-2&quot;&gt;Cantidad recibida del cliente:&lt;/label&gt;<br/>
+
+           &lt;!-- inputmode=&quot;decimal&quot; para permitir
+punto/coma en el teclado numérico --&gt;<br/>
+            &lt;input
+type=&quot;number&quot; id=&quot;paid-amount&quot;
+inputmode=&quot;decimal&quot; placeholder=&quot;0.00&quot;
+class=&quot;w-full p-3 text-2xl border-2 border-indigo-300 rounded-lg
+focus:ring-indigo-500 focus:border-indigo-500&quot; required
+step=&quot;0.01&quot;&gt;<br/>
+            &lt;p id=&quot;paid-error&quot;
+class=&quot;text-sm text-red-600 mt-1 hidden&quot;&gt;La cantidad
+pagada debe ser igual o mayor al total.&lt;/p&gt;<br/>
+       
+&lt;/div&gt;<br/>
+<br/>
+        &lt;div class=&quot;flex justify-end
+space-x-3&quot;&gt;<br/>
+            &lt;button class=&quot;px-4 py-2
+bg-gray-200 text-gray-800 font-semibold rounded-lg hover:bg-gray-300&quot;
+onclick=&quot;hidePaymentModal()&quot;&gt;Cancelar&lt;/button&gt;<br/>
+
+           &lt;button id=&quot;confirm-payment-button&quot;
+class=&quot;px-4 py-2 bg-green-500 hover:bg-green-600 text-white
+font-bold rounded-lg transition-colors&quot;
+onclick=&quot;completeSale()&quot;&gt;Confirmar Pago y
+Continuar&lt;/button&gt;<br/>
+        &lt;/div&gt;<br/>
+   
+&lt;/div&gt;<br/>
+&lt;/div&gt;<br/>
+<br/>
+&lt;!-- 3. Modal de
+Resultado de Venta / Enviar WhatsApp --&gt;<br/>
+&lt;div
+id=&quot;result-modal&quot; class=&quot;modal&quot;&gt;<br/>
+    &lt;div
+class=&quot;bg-white p-6 rounded-xl shadow-2xl w-full max-w-sm
+text-center&quot;&gt;<br/>
+        &lt;h3 class=&quot;text-2xl
+font-bold mb-4 text-green-600&quot;&gt;¡Venta Finalizada con
+Éxito!&lt;/h3&gt;<br/>
+<br/>
+        &lt;div class=&quot;mb-4 p-4
+bg-green-50 rounded-lg&quot;&gt;<br/>
+            &lt;p
+class=&quot;text-xl font-semibold text-gray-700&quot;&gt;Total
+Pagado:&lt;/p&gt;<br/>
+            &lt;p class=&quot;text-3xl
+font-extrabold text-green-700&quot; id=&quot;result-paid&quot;&gt;$0.00&lt;/p&gt;<br/>
+
+       &lt;/div&gt;<br/>
+        &lt;div class=&quot;mb-6 p-4
+bg-indigo-50 rounded-lg&quot;&gt;<br/>
+            &lt;p
+class=&quot;text-xl font-semibold text-gray-700&quot;&gt;CAMBIO:&lt;/p&gt;<br/>
+
+           &lt;p class=&quot;text-4xl font-extrabold text-indigo-600&quot;
+id=&quot;result-change&quot;&gt;$0.00&lt;/p&gt;<br/>
+        &lt;/div&gt;<br/>
+
+       <br/>
+        &lt;p class=&quot;text-gray-600 mb-4
+font-semibold&quot;&gt;<br/>
+            El ticket está listo para
+ser enviado por WhatsApp.<br/>
+        &lt;/p&gt;<br/>
+<br/>
+       
+&lt;!-- Campo de Input para WhatsApp --&gt;<br/>
+        &lt;div
+class=&quot;mb-4&quot;&gt;<br/>
+            &lt;label
+for=&quot;whatsapp-number&quot; class=&quot;block text-sm font-bold
+text-gray-700 mb-2&quot;&gt;<br/>
+                Ingresa el número
+de WhatsApp (10 dígitos):<br/>
+            &lt;/label&gt;<br/>
+     
+      &lt;div class=&quot;flex&quot;&gt;<br/>
+                &lt;span
+class=&quot;inline-flex items-center px-3 text-sm text-gray-900
+bg-gray-200 border border-r-0 border-gray-300
+rounded-l-lg&quot;&gt;+52&lt;/span&gt;<br/>
+                &lt;!--
+type=&quot;tel&quot; junto con inputmode=&quot;numeric&quot; fuerza
+el teclado telefónico (solo números) en iOS/Android --&gt;<br/>
+   
+            &lt;input type=&quot;tel&quot; id=&quot;whatsapp-number&quot;
+inputmode=&quot;numeric&quot; placeholder=&quot;0000000000&quot;
+maxlength=&quot;10&quot; minlength=&quot;10&quot; class=&quot;p-3
+text-2xl border border-gray-300 rounded-r-lg focus:ring-teal-500
+focus:border-teal-500 w-full&quot; oninput=&quot;validateNumber()&quot;&gt;<br/>
+
+           &lt;/div&gt;<br/>
+            &lt;p id=&quot;number-error&quot;
+class=&quot;text-sm text-red-600 mt-1 hidden&quot;&gt;Número
+inválido. Debe tener 10 dígitos.&lt;/p&gt;<br/>
+        &lt;/div&gt;<br/>
+<br/>
+
+       &lt;!-- Botón que abre WhatsApp con el ticket pre-cargado Y
+ahora reinicia el POS --&gt;<br/>
+        &lt;a id=&quot;whatsapp-link&quot;
+target=&quot;_blank&quot; onclick=&quot;handleWhatsappSend()&quot;
+class=&quot;w-full flex items-center justify-center space-x-2 py-3
+mb-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl
+transition-colors shadow-md disabled:opacity-50 pointer-events-none&quot;
+disabled&gt;<br/>
+            &lt;!-- Icono de WhatsApp (SVG simple)
+--&gt;<br/>
+            &lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot;
+width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;
+fill=&quot;currentColor&quot; class=&quot;h-6 w-6&quot;&gt;&lt;path
+d=&quot;M12.002 0c-6.627 0-12 5.373-12 12s5.373 12 12 12c1.71 0
+3.33-.377 4.802-1.037l2.847.962 1.01-2.951c1.242-2.193 1.96-4.757
+1.96-7.147 0-6.627-5.373-12-12-12zm3.393
+17.51c-.156.417-.617.584-1.117.333-1.076-.525-2.585-1.127-4.148-1.574-.848-.242-1.259-.364-1.291-.43-.032-.066.083-.173.235-.357.151-.184.346-.427.53-.611.185-.185.346-.356.401-.422.055-.066.027-.123-.016-.176-.043-.053-.298-.716-.401-1.079-.103-.363-.207-.314-.298-.319-.091-.005-.195-.006-.319-.006.002-.128.005-.386.005-.597.005-.12.015-.224.03-.314.015-.09.183-.223.338-.387.155-.164.338-.344.493-.499.155-.155.335-.298.498-.42.163-.122.316-.254.444-.407.128-.153.251-.256.366-.319.115-.062.246-.11.393-.11.147
+0
+.285.021.411.05.126.029.352.17.53.383.178.213.315.485.441.785.126.3.249.623.366.923.117.3.189.605.216.735.027.13.018.256-.009.387-.027.131-.176.495-.366.679-.19.184-.366.305-.487.414-.121.109-.272.234-.387.356-.115.122-.249.231-.41.336-.16.105-.33.158-.493.158s-.363-.053-.526-.158c-.163-.105-.349-.214-.526-.336-.177-.122-.323-.217-.433-.298-.11-.08-.231-.122-.366-.122s-.275.042-.366.122c-.091.08-.204.17-.336.26-.132.09-.283.184-.441.287.152.477.348.86.611
+1.25.263.39.554.763.873 1.116 2.016 1.644 3.493 2.14 3.992
+2.373.5.233.91.066 1.066-.351.155-.417.155-.99.155-1.574
+0-.097.042-.164.122-.164.08 0 .241.003.483.003.242 0
+.47.001.684.001.214 0
+.38-.066.5-.158.121-.091.242-.257.366-.499.124-.242.227-.557.305-.939.078-.382.122-.843.122-1.383s-.044-1.001-.122-1.479c-.078-.478-.222-.924-.433-1.334-.21-.41-.498-.79-.861-1.129-.364-.34-.785-.646-1.264-.916s-1.042-.486-1.616-.608c-.574-.121-1.226-.17-1.956-.17-1.188
+0-2.316.27-3.385.811-1.069.54-1.937 1.34-2.607 2.399-.67 1.059-1.005
+2.339-1.005 3.84 0 1.24.288 2.454.863 3.639.575 1.185 1.48 2.189
+2.684 2.973 1.204.784 2.593 1.176 4.167 1.176 1.583 0 3.091-.392
+4.522-1.176.241-.126.357-.282.357-.478
+0-.177-.126-.303-.433-.387-.306-.084-.666-.084-1.08.001z&quot;/&gt;&lt;/svg&gt;<br/>
+
+           &lt;span id=&quot;whatsapp-button-text&quot;&gt;Enviar
+Ticket por WhatsApp&lt;/span&gt;<br/>
+        &lt;/a&gt;<br/>
+<br/>
+ 
+      &lt;!-- Botón de reinicio manual (por si no se usa WhatsApp)
+--&gt;<br/>
+        &lt;button class=&quot;w-full py-3 bg-indigo-500
+hover:bg-indigo-600 text-white font-bold rounded-xl transition-colors
+shadow-md&quot; onclick=&quot;resetPOS(); hideResultModal();&quot;&gt;<br/>
+
+           Nueva Venta (Sin Enviar Ticket)<br/>
+        &lt;/button&gt;<br/>
+
+   &lt;/div&gt;<br/>
+&lt;/div&gt;<br/>
+<br/>
+&lt;script&gt;<br/>
+   
+// Configuración y Datos<br/>
+    const TAX_RATE = 0.00; // 0% de
+Impuesto<br/>
+    const COUNTRY_CODE = '52'; // Código de país
+predefinido (México)<br/>
+<br/>
+    let cart = []; <br/>
+    let
+currentTotal = 0; <br/>
+    let lastReceiptText = &quot;&quot;; <br/>
+<br/>
+
+   // Referencias al DOM<br/>
+    const cartItemsContainer =
+document.getElementById('cart-items-container');<br/>
+    const
+emptyCartMessage = document.getElementById('empty-cart-message');<br/>
+
+   const totalDisplay = document.getElementById('total');<br/>
+   
+const checkoutButton = document.getElementById('checkout-button');<br/>
+<br/>
+
+   // Modales y sus inputs<br/>
+    const addItemModal =
+document.getElementById('add-item-modal');<br/>
+    const
+itemPriceInput = document.getElementById('item-price');<br/>
+   
+const itemQuantityInput = document.getElementById('item-quantity');<br/>
+
+   const addItemError = document.getElementById('add-item-error');<br/>
+<br/>
+
+   const paymentModal = document.getElementById('payment-modal');<br/>
+
+   const modalTotalDisplay = document.getElementById('modal-total');<br/>
+
+   const paidAmountInput = document.getElementById('paid-amount');<br/>
+
+   const paidError = document.getElementById('paid-error');<br/>
+<br/>
+
+   const resultModal = document.getElementById('result-modal');<br/>
+
+   const resultPaidDisplay = document.getElementById('result-paid');<br/>
+
+   const resultChangeDisplay =
+document.getElementById('result-change');<br/>
+    const whatsappLink
+= document.getElementById('whatsapp-link');<br/>
+    const
+whatsappNumberInput = document.getElementById('whatsapp-number');<br/>
+
+   const numberError = document.getElementById('number-error');<br/>
+
+   const whatsappButtonText =
+document.getElementById('whatsapp-button-text');<br/>
+<br/>
+<br/>
+   
+// --- Funciones de Utilidad ---<br/>
+<br/>
+    /**<br/>
+     *
+Formatea un número como moneda.<br/>
+     */<br/>
+    function
+formatCurrency(amount) {<br/>
+        // Asegura que el formato es
+correcto incluso si el valor es 0 o null<br/>
+        return
+`$${(amount || 0).toFixed(2)}`;<br/>
+    }<br/>
+<br/>
+    // ---
+Control de Foco/Teclado en Modal de Artículos ---<br/>
+<br/>
+   
+/**<br/>
+     * Maneja la pulsación de teclas en los inputs de
+Precio y Cantidad para navegación rápida.<br/>
+     */<br/>
+   
+function handleItemInputKey(event, field) {<br/>
+        // Verifica
+si la tecla presionada es 'Enter' (código 13)<br/>
+        if
+(event.key === 'Enter') {<br/>
+            event.preventDefault(); //
+Previene la acción por defecto del Enter (como el envío de
+formulario)<br/>
+            <br/>
+            if (field === 'price')
+{<br/>
+                // Si estamos en el campo de precio, saltamos
+al campo de cantidad<br/>
+                itemQuantityInput.focus();<br/>
+
+           } else if (field === 'quantity') {<br/>
+                //
+Si estamos en el campo de cantidad, ejecutamos la función de agregar
+artículo<br/>
+                addItemFromModal();<br/>
+           
+}<br/>
+        }<br/>
+    }<br/>
+<br/>
+<br/>
+    // --- Control de
+Modales ---<br/>
+<br/>
+    function showAddItemModal() {<br/>
+       
+itemPriceInput.value = '';<br/>
+        itemQuantityInput.value = '';
+// Ahora vacío para teclear de inmediato<br/>
+       
+addItemError.classList.add('hidden');<br/>
+       
+addItemModal.style.display = 'flex';<br/>
+        // Foco inmediato
+para añadir producto<br/>
+        setTimeout(() =&gt;
+itemPriceInput.focus(), 100); <br/>
+    }<br/>
+    function
+hideAddItemModal() {<br/>
+        addItemModal.style.display =
+'none';<br/>
+    }<br/>
+<br/>
+    /**<br/>
+     * Muestra el modal de
+pago, dejando el campo vacío y aplicando foco inmediato.<br/>
+    
+*/<br/>
+    function showPaymentModal() {<br/>
+       
+modalTotalDisplay.textContent = formatCurrency(currentTotal);<br/>
+  
+     <br/>
+        // Campo se inicializa VACÍO<br/>
+       
+paidAmountInput.value = ''; <br/>
+        <br/>
+       
+paidError.classList.add('hidden');<br/>
+       
+paymentModal.style.display = 'flex';<br/>
+        <br/>
+        //
+**Foco Inmediato** - Intenta abrir el teclado numérico de
+inmediato.<br/>
+        setTimeout(() =&gt; paidAmountInput.focus(),
+100); <br/>
+    }<br/>
+    function hidePaymentModal() {<br/>
+       
+paymentModal.style.display = 'none';<br/>
+    }<br/>
+    <br/>
+   
+/**<br/>
+     * Muestra el modal de resultado y configura el enlace
+de WhatsApp.<br/>
+     */<br/>
+    function showResultModal(paid,
+change) {<br/>
+        resultPaidDisplay.textContent =
+formatCurrency(paid);<br/>
+        resultChangeDisplay.textContent =
+formatCurrency(change);<br/>
+        <br/>
+        // Reiniciar el
+campo de número de WhatsApp<br/>
+        whatsappNumberInput.value =
+'';<br/>
+        validateNumber(); // Desactiva el botón de WhatsApp
+al abrir<br/>
+        <br/>
+        resultModal.style.display =
+'flex';<br/>
+        setTimeout(() =&gt; whatsappNumberInput.focus(),
+100);<br/>
+    }<br/>
+    function hideResultModal() {<br/>
+       
+resultModal.style.display = 'none';<br/>
+    }<br/>
+<br/>
+    // ---
+Validación y Enlace de WhatsApp ---<br/>
+<br/>
+    /**<br/>
+     *
+Se llama al hacer clic en el botón de WhatsApp (&lt;a&gt;).<br/>
+   
+ * Abre el enlace de WhatsApp en una nueva ventana y luego reinicia
+la aplicación.<br/>
+     */<br/>
+    function handleWhatsappSend()
+{<br/>
+        // Ejecutar el reinicio con un pequeño retraso
+(300ms).<br/>
+        // Esto permite que el navegador abra el nuevo
+tab (target=&quot;_blank&quot;) antes de reiniciar la página
+actual.<br/>
+        setTimeout(() =&gt; {<br/>
+           
+resetPOS(); <br/>
+            hideResultModal();<br/>
+        },
+300); <br/>
+    }<br/>
+<br/>
+    function validateNumber() {<br/>
+   
+    const number = whatsappNumberInput.value.trim();<br/>
+        //
+Asegura que solo se ingresen 10 dígitos<br/>
+       
+whatsappNumberInput.value = number.slice(0, 10);<br/>
+        <br/>
+ 
+      const isValid = number.length === 10 &amp;&amp;
+/^\d{10}$/.test(number);<br/>
+<br/>
+        if (isValid) {<br/>
+     
+      numberError.classList.add('hidden');<br/>
+            <br/>
+   
+        // Habilitar el botón y configurar el enlace<br/>
+          
+ whatsappLink.classList.remove('opacity-50', 'pointer-events-none');<br/>
+
+           whatsappLink.removeAttribute('disabled');<br/>
+           
+whatsappButtonText.textContent = &quot;Enviar Ticket por WhatsApp&quot;;<br/>
+<br/>
+
+           // Enlace de WhatsApp:
+wa.me/&lt;codigo_pais&gt;&lt;numero_10_digitos&gt;?text=&lt;mensaje_codificado&gt;<br/>
+
+           const fullNumber = COUNTRY_CODE + number;<br/>
+           
+const whatsappMessage = encodeURIComponent(lastReceiptText);<br/>
+   
+        whatsappLink.href =
+`https://wa.me/${fullNumber}?text=${whatsappMessage}`;<br/>
+<br/>
+   
+    } else {<br/>
+            // Deshabilitar el botón<br/>
+        
+   whatsappLink.classList.add('opacity-50', 'pointer-events-none');<br/>
+
+           whatsappLink.setAttribute('disabled', 'true');<br/>
+      
+     whatsappLink.href = '#';<br/>
+           
+whatsappButtonText.textContent = &quot;Ingresa el número para
+enviar&quot;;<br/>
+<br/>
+            if (number.length &gt; 0 &amp;&amp;
+number.length !== 10) {<br/>
+                
+numberError.classList.remove('hidden');<br/>
+            } else {<br/>
+
+                numberError.classList.add('hidden');<br/>
+           
+}<br/>
+        }<br/>
+    }<br/>
+<br/>
+<br/>
+    // --- Manejo del
+Carrito y UI ---<br/>
+<br/>
+    /**<br/>
+     * Calcula y actualiza
+los totales de la venta (sin IVA).<br/>
+     */<br/>
+    function
+calculateTotals() {<br/>
+        const subtotal = cart.reduce((sum,
+item) =&gt; sum + (item.price * item.quantity), 0);<br/>
+        //
+Total es igual al subtotal (IVA = 0)<br/>
+        currentTotal =
+subtotal; <br/>
+        totalDisplay.textContent =
+formatCurrency(currentTotal);<br/>
+<br/>
+       
+checkoutButton.disabled = cart.length === 0;<br/>
+    }<br/>
+<br/>
+  
+ /**<br/>
+     * Agrega el artículo al carrito usando los valores
+del modal.<br/>
+     */<br/>
+    function addItemFromModal() {<br/>
+ 
+      const price = parseFloat(itemPriceInput.value);<br/>
+        //
+Si el campo de cantidad está vacío, asumimos 1 (lo hace más
+robusto para Enter)<br/>
+        const quantityValue =
+itemQuantityInput.value.trim() === &quot;&quot; ? &quot;1&quot; :
+itemQuantityInput.value;<br/>
+        const quantity =
+parseInt(quantityValue);<br/>
+<br/>
+        // Validar entradas<br/>
+
+       if (isNaN(price) || price &lt;= 0 || isNaN(quantity) ||
+quantity &lt;= 0) {<br/>
+           
+addItemError.classList.remove('hidden');<br/>
+            // Si el
+precio es el problema, enfocar el precio, sino enfocar la cantidad<br/>
+
+           if (isNaN(price) || price &lt;= 0) {<br/>
+               
+itemPriceInput.focus();<br/>
+            } else {<br/>
+              
+ itemQuantityInput.focus();<br/>
+            }<br/>
+           
+return;<br/>
+        }<br/>
+<br/>
+        const item = {<br/>
+       
+    id: Date.now().toString(), <br/>
+            name: &quot;Artículo&quot;,
+<br/>
+            price: price,<br/>
+            quantity: quantity,<br/>
+
+       };<br/>
+<br/>
+        cart.push(item);<br/>
+       
+renderCart();<br/>
+        calculateTotals();<br/>
+       
+hideAddItemModal(); <br/>
+    }<br/>
+<br/>
+    /**<br/>
+     *
+Elimina un artículo del carrito.<br/>
+     */<br/>
+    function
+removeItem(itemId) {<br/>
+        cart = cart.filter(item =&gt;
+item.id !== itemId);<br/>
+        renderCart();<br/>
+       
+calculateTotals();<br/>
+    }<br/>
+<br/>
+    /**<br/>
+     * Dibuja
+los elementos del carrito en el DOM.<br/>
+     */<br/>
+    function
+renderCart() {<br/>
+        cartItemsContainer.innerHTML = '';<br/>
+ 
+      if (cart.length === 0) {<br/>
+           
+emptyCartMessage.classList.remove('hidden');<br/>
+           
+return;<br/>
+        }<br/>
+       
+emptyCartMessage.classList.add('hidden');<br/>
+<br/>
+       
+cart.forEach(item =&gt; {<br/>
+            const itemElement =
+document.createElement('div');<br/>
+            itemElement.className
+= 'flex items-center justify-between p-3 bg-white rounded-xl
+shadow-md border border-gray-100';<br/>
+            const itemTotal =
+item.price * item.quantity;<br/>
+<br/>
+           
+itemElement.innerHTML = `<br/>
+                &lt;div
+class=&quot;flex-grow&quot;&gt;<br/>
+                    &lt;p
+class=&quot;font-semibold text-gray-800&quot;&gt;${item.quantity}x
+Artículo&lt;/p&gt;<br/>
+                    &lt;p class=&quot;text-sm
+text-gray-500&quot;&gt;Precio unitario:
+${formatCurrency(item.price)}&lt;/p&gt;<br/>
+                &lt;/div&gt;<br/>
+
+               &lt;div class=&quot;ml-4 font-bold text-lg w-24
+text-right&quot;&gt;<br/>
+                   
+${formatCurrency(itemTotal)}<br/>
+                &lt;/div&gt;<br/>
+ 
+              &lt;!-- Botón para eliminar --&gt;<br/>
+              
+ &lt;button onclick=&quot;removeItem('${item.id}')&quot; class=&quot;ml-3
+p-1 text-red-500 hover:text-red-700 transition-colors&quot;&gt;<br/>
+
+                   &lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot;
+class=&quot;h-6 w-6&quot; fill=&quot;none&quot; viewBox=&quot;0 0 24
+24&quot; stroke=&quot;currentColor&quot;&gt;&lt;path
+stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;
+stroke-width=&quot;2&quot; d=&quot;M19 7l-.867 12.142A2 2 0 0116.138
+21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0
+00-1-1h-4a1 1 0 00-1 1v3M4 7h16&quot; /&gt;&lt;/svg&gt;<br/>
+        
+       &lt;/button&gt;<br/>
+            `;<br/>
+           
+cartItemsContainer.appendChild(itemElement);<br/>
+        });<br/>
+  
+ }<br/>
+<br/>
+    // --- Lógica de Finalización de Venta ---<br/>
+<br/>
+
+   /**<br/>
+     * Genera el contenido de texto del ticket de venta
+(sin IVA).<br/>
+     */<br/>
+    function
+generateReceiptText(paidAmount, change) {<br/>
+        const date =
+new Date().toLocaleDateString('es-MX');<br/>
+        const time = new
+Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute:
+'2-digit' });<br/>
+        <br/>
+        const totalValue =
+cart.reduce((sum, item) =&gt; sum + (item.price * item.quantity),
+0);<br/>
+        <br/>
+        let receipt = `*¡Gracias por tu
+compra!* 😊\n\n`;<br/>
+        receipt += `*TICKET DE VENTA
+RÁPIDA*\n`;<br/>
+        receipt += `Fecha: ${date} ${time}\n`;<br/>
+
+       receipt += `------------------------------------\n`;<br/>
+    
+   receipt += `*Detalle:*\n`;<br/>
+<br/>
+        // Detalle de
+productos<br/>
+        cart.forEach(item =&gt; {<br/>
+           
+const itemTotal = item.price * item.quantity;<br/>
+           
+receipt += `➡️ ${item.quantity}x Artículo\n`;<br/>
+           
+receipt += `   _@${formatCurrency(item.price)} c/u_  =&gt;
+*${formatCurrency(itemTotal)}*\n`;<br/>
+        });<br/>
+<br/>
+      
+ receipt += `------------------------------------\n`;<br/>
+       
+receipt += `*TOTAL A PAGAR: ${formatCurrency(totalValue)}*\n`; <br/>
+
+       receipt += `------------------------------------\n`;<br/>
+    
+   receipt += `Pago Recibido: ${formatCurrency(paidAmount)}\n`;<br/>
+
+       receipt += `*CAMBIO ENTREGADO: ${formatCurrency(change)}*\n`;<br/>
+
+       receipt += `------------------------------------\n`;<br/>
+    
+   receipt += `*¡Vuelve pronto!* 😉`;<br/>
+<br/>
+        return
+receipt;<br/>
+    }<br/>
+<br/>
+<br/>
+    /**<br/>
+     * Completa la
+venta: valida pago, genera ticket, y muestra el resultado para el
+envío.<br/>
+     */<br/>
+    function completeSale() {<br/>
+       
+// Usamos la validación simple de JS para números, si está vacío
+será NaN<br/>
+        const paidAmount =
+parseFloat(paidAmountInput.value);<br/>
+<br/>
+        // 1. Validar
+el pago<br/>
+        if (isNaN(paidAmount) || paidAmount &lt;
+currentTotal || paidAmount &lt;= 0) {<br/>
+           
+paidError.textContent = &quot;La cantidad pagada debe ser igual o
+mayor al total a pagar.&quot;;<br/>
+           
+paidError.classList.remove('hidden');<br/>
+           
+paidAmountInput.focus();<br/>
+            return;<br/>
+        }<br/>
+<br/>
+
+       // 2. Calcular el cambio<br/>
+        const change =
+paidAmount - currentTotal;<br/>
+<br/>
+        // 3. Generar el ticket
+y guardarlo<br/>
+        lastReceiptText =
+generateReceiptText(paidAmount, change);<br/>
+<br/>
+        // 4.
+Mostrar modal de resultado<br/>
+        hidePaymentModal();<br/>
+    
+   showResultModal(paidAmount, change);<br/>
+    }<br/>
+    <br/>
+   
+/**<br/>
+     * Resetea la aplicación para la siguiente venta.<br/>
+
+    */<br/>
+    function resetPOS() {<br/>
+        cart = [];<br/>
+  
+     currentTotal = 0;<br/>
+        lastReceiptText = &quot;&quot;;<br/>
+
+       paidAmountInput.value = '';<br/>
+       
+whatsappNumberInput.value = '';<br/>
+        renderCart();<br/>
+     
+  calculateTotals();<br/>
+    }<br/>
+<br/>
+<br/>
+    // ---
+Inicialización de la Aplicación ---<br/>
+<br/>
+   
+document.addEventListener('DOMContentLoaded', () =&gt; {<br/>
+       
+// Asignar el listener de validación al input<br/>
+       
+whatsappNumberInput.addEventListener('input', validateNumber);<br/>
+ 
+      <br/>
+        renderCart();<br/>
+        calculateTotals();<br/>
+
+   });<br/>
+<br/>
+&lt;/script&gt;<br/>
+<br/>
+&lt;/body&gt;<br/>
+&lt;/html&gt;<br/>
+</font><br/>
+
+</p>
+</body>
+</html>
